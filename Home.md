@@ -3,3 +3,6 @@ This Wiki page contains so far nothing more than some useful snippets for DustPr
 ### Snippets
 
 * [[Excerpt helper|excerpt]]
+
+### Useful tools
+* [[Translation parser]]
