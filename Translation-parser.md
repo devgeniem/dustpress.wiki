@@ -2,7 +2,7 @@ A PHP helper script to scan a DustPress theme for translatable strings with POed
 
 The script then writes a file called `strings.php` containing all strings defined with {@s} helper in a format that can be scanned with POedit.
 
-```
+```php
 <?php
 $path = realpath( __DIR__ ."/../partials" );
 
