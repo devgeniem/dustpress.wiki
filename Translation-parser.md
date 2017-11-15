@@ -43,12 +43,12 @@ function parse( $partial ) {
 	$contents = $ss[1];
 
 	foreach ( $contents as $content ) {
-		preg_match_all('/(\w+)=(?<!")"{1}(?!")(.+?)(?<!")"{1}(?!")/', $content, $parameters );
+		preg_match_all( '/(\w+)="(.+?)(([^\\\])")/', $content, $parameters );
 
 		$params = [];
 
 		foreach ( $parameters[1] as $index => $param ) {
-			$params[ $param ] = str_replace( '""', '\"', $parameters[2][ $index ] );
+			$params[ $param ] = $parameters[2][ $index ];
 		}
 
 		ksort( $params );
