@@ -2,6 +2,8 @@ A PHP helper script to scan a DustPress theme for translatable strings with POed
 
 The script then writes a file called `strings.php` containing all strings defined with `{@s}` helper in a format that can be scanned with POedit.
 
+Note that in Dust templates quotes (`"`) are escaped by doubling (`""`). This tool converts them into PHP escaped quotes (`\"`).
+
 ```php
 <?php
 $path = realpath( __DIR__ ."/../partials" );
@@ -41,12 +43,12 @@ function parse( $partial ) {
 	$contents = $ss[1];
 
 	foreach ( $contents as $content ) {
-		preg_match_all('/(\w+)=[\"\'](.+?)[\"\']/', $content, $parameters );
+		preg_match_all('/(\w+)=(?<!")"{1}(?!")(.+?)(?<!")"{1}(?!")/', $content, $parameters );
 
 		$params = [];
 
 		foreach ( $parameters[1] as $index => $param ) {
-			$params[ $param ] = $parameters[2][ $index ];
+			$params[ $param ] = str_replace( '""', '\"', $parameters[2][ $index ] );
 		}
 
 		ksort( $params );
