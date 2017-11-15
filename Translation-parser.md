@@ -41,7 +41,7 @@ function parse( $partial ) {
 	$contents = $ss[1];
 
 	foreach ( $contents as $content ) {
-		preg_match_all( '/(\w+)="(.+?)(([^\\\])")/', $content, $parameters );
+		preg_match_all( '/(\w+)="(.+?([^\\\]))"/', $content, $parameters );
 
 		$params = [];
 
