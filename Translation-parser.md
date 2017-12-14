@@ -21,12 +21,12 @@ foreach( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $path, R
 $strings = [];
 
 foreach ( array_unique( $return, SORT_REGULAR ) as $s ) {
-	if ( isset( $s['td'] ) ) {
-		$strings[] = "__(\"". $s['s'] ."\", \"". $s['td'] ."\");";
-	}
-	else {
-		$strings[] = "__(\"". $s['s'] ."\");";	
-	}
+    if ( isset( $s['td'] ) ) {
+        $strings[] = "__( '". $s['s'] ."', '". $s['td'] ."' );";
+    }
+    else {
+        $strings[] = "__( '". $s['s'] ."' );";
+    }
 }
 
 $contents = "<?php\n" . implode( "\n", $strings ). "\n";
