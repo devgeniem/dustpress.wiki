@@ -21,6 +21,10 @@ foreach( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $path, R
 $strings = [];
 
 foreach ( array_unique( $return, SORT_REGULAR ) as $s ) {
+
+    // Escape quotes
+    $s['s'] = addslashes( $s['s'] );
+
     if ( isset( $s['td'] ) ) {
         $strings[] = "__( '". $s['s'] ."', '". $s['td'] ."' );";
     }
